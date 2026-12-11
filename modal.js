@@ -82,8 +82,10 @@
 			const videoUrl = new URL(video.src, document.baseURI);
 			videoUrl.searchParams.set("autoplay", "1");
 			const isFourThree = video.classList.contains("fourthree");
+			const isSixteenTen = !isFourThree && video.classList.contains("sixteenten");
 			modalVideo.classList.toggle("modal-video-fourthree", isFourThree);
-			modalVideo.classList.toggle("modal-video-sixteennine", !isFourThree);
+			modalVideo.classList.toggle("modal-video-sixteenten", isSixteenTen);
+			modalVideo.classList.toggle("modal-video-sixteennine", !isFourThree && !isSixteenTen);
 			modalImage.style.display = "none";
 			modalVideo.style.display = "block";
 			modalVideo.src = videoUrl.href;
